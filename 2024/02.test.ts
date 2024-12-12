@@ -12,7 +12,6 @@ test("part1", () => {
 	expect(run.part1(sample)).toBe(2);
 });
 
-// not working
-test.skip("part2", () => {
+test("part2", () => {
 	expect(run.part2(sample)).toBe(4);
 });
