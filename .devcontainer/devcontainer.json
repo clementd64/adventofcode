@@ -1,0 +1,28 @@
+{
+	"image": "mcr.microsoft.com/devcontainers/base:bookworm",
+	"postCreateCommand": "npm install",
+
+	"features": {
+		"ghcr.io/devcontainers/features/node:1": {}
+	},
+
+	"customizations": {
+		"vscode": {
+			"extensions": ["biomejs.biome", "vitest.explorer"],
+			"settings": {
+				"editor.codeActionsOnSave": {
+					"source.organizeImports.biome": "explicit"
+				},
+				"editor.defaultFormatter": "biomejs.biome",
+				"editor.formatOnSave": true,
+				"[json]": {
+					"editor.defaultFormatter": "biomejs.biome"
+				},
+				"[jsonc]": {
+					"editor.defaultFormatter": "biomejs.biome"
+				},
+				"github.copilot.enable": false
+			}
+		}
+	}
+}
