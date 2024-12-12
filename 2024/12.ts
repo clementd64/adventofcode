@@ -3,7 +3,7 @@ interface Region {
 	perimeter: number;
 }
 
-function part1(input: string): number {
+function buildRegions(input: string): symbol[][] {
 	const lines = input.split("\n");
 	const field: symbol[][] = [];
 
@@ -21,13 +21,6 @@ function part1(input: string): number {
 					field[y][x] = field[y - 1][x];
 					continue;
 				}
-				console.log(
-					y,
-					x,
-					field[y][x] !== field[y - 1][x],
-					field[y][x],
-					field[y - 1][x],
-				);
 				// forward left propagation to top
 				if (field[y][x] !== field[y - 1][x]) {
 					const toReplace = field[y - 1][x];
@@ -47,44 +40,114 @@ function part1(input: string): number {
 		}
 	}
 
-	const regions = new Map<symbol, Region>();
-	for (let y = 0; y < field.length; y++) {
-		for (let x = 0; x < field[y].length; x++) {
-			const f = field[y][x];
-			if (!regions.has(f)) {
-				regions.set(f, { area: 0, perimeter: 0 });
-			}
-			regions.get(f).area++;
+	return field;
+}
 
-			if ((field[y - 1] ?? [])[x] !== f) {
-				regions.get(f).perimeter++;
-			}
-			if ((field[y + 1] ?? [])[x] !== f) {
-				regions.get(f).perimeter++;
-			}
-			if (field[y][x - 1] !== f) {
-				regions.get(f).perimeter++;
-			}
-			if (field[y][x + 1] !== f) {
-				regions.get(f).perimeter++;
-			}
-		}
-	}
-
-	const keys = [...regions.keys()];
-	console.log(
-		field
-			.map((l) =>
-				l.map((v) => String.fromCodePoint(97 + keys.indexOf(v))).join(""),
-			)
-			.join("\n"),
-		"\n",
-	);
-
+function regionsPrice(regions: Map<symbol, Region>): number {
 	return regions
 		.values()
 		.map((v) => v.area * v.perimeter)
 		.reduce((a, v) => a + v, 0);
 }
 
-export default { part1 } satisfies Day;
+function part1(input: string): number {
+	const field = buildRegions(input);
+
+	const regions = new Map<symbol, Region>();
+	for (let y = 0; y < field.length; y++) {
+		for (let x = 0; x < field[y].length; x++) {
+			const current = field[y][x];
+
+			if (!regions.has(current)) {
+				regions.set(current, { area: 0, perimeter: 0 });
+			}
+			regions.get(current).area++;
+
+			const neighbor = {
+				top: (field[y - 1] ?? [])[x],
+				bottom: (field[y + 1] ?? [])[x],
+				left: field[y][x - 1],
+				right: field[y][x + 1],
+			};
+
+			if (current !== neighbor.top) {
+				regions.get(current).perimeter++;
+			}
+			if (current !== neighbor.right) {
+				regions.get(current).perimeter++;
+			}
+			if (current !== neighbor.bottom) {
+				regions.get(current).perimeter++;
+			}
+			if (current !== neighbor.left) {
+				regions.get(current).perimeter++;
+			}
+		}
+	}
+
+	return regionsPrice(regions);
+}
+
+function part2(input: string): number {
+	const field = buildRegions(input);
+
+	const regions = new Map<symbol, Region>();
+	for (let y = 0; y < field.length; y++) {
+		for (let x = 0; x < field[y].length; x++) {
+			const current = field[y][x];
+
+			if (!regions.has(current)) {
+				regions.set(current, { area: 0, perimeter: 0 });
+			}
+			regions.get(current).area++;
+
+			const neighbor = {
+				top: (field[y - 1] ?? [])[x],
+				bottom: (field[y + 1] ?? [])[x],
+				left: field[y][x - 1],
+				right: field[y][x + 1],
+				top_left: (field[y - 1] ?? [])[x - 1],
+				top_right: (field[y - 1] ?? [])[x + 1],
+				bottom_left: (field[y + 1] ?? [])[x - 1],
+				bottom_right: (field[y + 1] ?? [])[x + 1],
+			};
+
+			if (
+				(current !== neighbor.top && current !== neighbor.left) ||
+				(current === neighbor.top &&
+					current === neighbor.left &&
+					current !== neighbor.top_left)
+			) {
+				regions.get(current).perimeter++;
+			}
+			if (
+				(current !== neighbor.top && current !== neighbor.right) ||
+				(current === neighbor.top &&
+					current === neighbor.right &&
+					current !== neighbor.top_right)
+			) {
+				regions.get(current).perimeter++;
+			}
+			if (
+				(current !== neighbor.bottom && current !== neighbor.left) ||
+				(current === neighbor.bottom &&
+					current === neighbor.left &&
+					current !== neighbor.bottom_left)
+			) {
+				regions.get(current).perimeter++;
+			}
+			if (
+				(current !== neighbor.bottom && current !== neighbor.right) ||
+				(current === neighbor.bottom &&
+					current === neighbor.right &&
+					current !== neighbor.bottom_right)
+			) {
+				regions.get(current).perimeter++;
+			}
+		}
+	}
+
+	return regionsPrice(regions);
+}
+
+export default { part1, part2 } satisfies Day;
