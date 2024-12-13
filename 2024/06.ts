@@ -1,8 +1,3 @@
-interface Vector {
-	x: number;
-	y: number;
-}
-
 interface Position {
 	pos: Vector;
 	direction: Vector;

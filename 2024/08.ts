@@ -1,8 +1,3 @@
-interface Vector {
-	x: number;
-	y: number;
-}
-
 function part1(input: string): number {
 	const grid = input.split("\n");
 	const height = grid.length;

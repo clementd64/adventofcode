@@ -6,7 +6,7 @@
 		"skipLibCheck": true,
 		"noEmit": true,
 		"paths": {
-			"*": ["/types.d.ts"]
+			"*": ["/lib/types.d.ts"]
 		}
 	}
 }
