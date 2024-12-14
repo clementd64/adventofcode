@@ -1,77 +1,87 @@
-function part1(input: string): number {
-	const grid = input.split("\n");
-	let total = 0;
+import Base from "../lib/base";
+import GridMixin from "../lib/grid-mixin";
 
-	// horizontal
-	for (let y = 0; y < grid.length; y++) {
-		for (let x = 0; x < grid[0].length - 3; x++) {
-			if (["XMAS", "SAMX"].includes(grid[y].slice(x, x + 4))) {
-				total++;
+export default class extends GridMixin(Base) {
+	part1(): number {
+		let total = 0;
+
+		// horizontal
+		for (let y = 0; y < this.height; y++) {
+			for (let x = 0; x < this.width - 3; x++) {
+				const word =
+					this.get(x, y) +
+					this.get(x + 1, y) +
+					this.get(x + 2, y) +
+					this.get(x + 3, y);
+				if (["XMAS", "SAMX"].includes(word)) {
+					total++;
+				}
 			}
 		}
-	}
 
-	// vertical
-	for (let y = 0; y < grid.length - 3; y++) {
-		for (let x = 0; x < grid[0].length; x++) {
-			const word =
-				grid[y][x] + grid[y + 1][x] + grid[y + 2][x] + grid[y + 3][x];
-			if (["XMAS", "SAMX"].includes(word)) {
-				total++;
+		// vertical
+		for (let y = 0; y < this.height - 3; y++) {
+			for (let x = 0; x < this.width; x++) {
+				const word =
+					this.get(x, y) +
+					this.get(x, y + 1) +
+					this.get(x, y + 2) +
+					this.get(x, y + 3);
+				if (["XMAS", "SAMX"].includes(word)) {
+					total++;
+				}
 			}
 		}
-	}
 
-	// diagonal right
-	for (let y = 0; y < grid.length - 3; y++) {
-		for (let x = 0; x < grid[0].length - 3; x++) {
-			const word =
-				grid[y + 3][x] +
-				grid[y + 2][x + 1] +
-				grid[y + 1][x + 2] +
-				grid[y][x + 3];
-			if (["XMAS", "SAMX"].includes(word)) {
-				total++;
+		// diagonal right
+		for (let y = 0; y < this.height - 3; y++) {
+			for (let x = 0; x < this.width - 3; x++) {
+				const word =
+					this.get(x, y + 3) +
+					this.get(x + 1, y + 2) +
+					this.get(x + 2, y + 1) +
+					this.get(x + 3, y);
+				if (["XMAS", "SAMX"].includes(word)) {
+					total++;
+				}
 			}
 		}
-	}
 
-	// diagonal left
-	for (let y = 0; y < grid.length - 3; y++) {
-		for (let x = 0; x < grid[0].length - 3; x++) {
-			const word =
-				grid[y][x] +
-				grid[y + 1][x + 1] +
-				grid[y + 2][x + 2] +
-				grid[y + 3][x + 3];
-			if (["XMAS", "SAMX"].includes(word)) {
-				total++;
+		// diagonal left
+		for (let y = 0; y < this.height - 3; y++) {
+			for (let x = 0; x < this.width - 3; x++) {
+				const word =
+					this.get(x, y) +
+					this.get(x + 1, y + 1) +
+					this.get(x + 2, y + 2) +
+					this.get(x + 3, y + 3);
+				if (["XMAS", "SAMX"].includes(word)) {
+					total++;
+				}
 			}
 		}
+
+		return total;
 	}
 
-	return total;
+	part2(): number {
+		let total = 0;
+
+		for (let y = 1; y < this.height - 1; y++) {
+			for (let x = 1; x < this.width - 1; x++) {
+				if (
+					this.get(x, y) === "A" &&
+					((this.get(x - 1, y - 1) === "M" && this.get(x + 1, y + 1) === "S") ||
+						(this.get(x - 1, y - 1) === "S" &&
+							this.get(x + 1, y + 1) === "M")) &&
+					((this.get(x + 1, y - 1) === "M" && this.get(x - 1, y + 1) === "S") ||
+						(this.get(x + 1, y - 1) === "S" && this.get(x - 1, y + 1) === "M"))
+				) {
+					total++;
+				}
+			}
+		}
+
+		return total;
+	}
 }
-
-function part2(input: string): number {
-	const grid = input.split("\n");
-	let total = 0;
-
-	for (let y = 1; y < grid.length - 1; y++) {
-		for (let x = 1; x < grid[0].length - 1; x++) {
-			if (
-				grid[y][x] === "A" &&
-				((grid[y - 1][x - 1] === "M" && grid[y + 1][x + 1] === "S") ||
-					(grid[y - 1][x - 1] === "S" && grid[y + 1][x + 1] === "M")) &&
-				((grid[y - 1][x + 1] === "M" && grid[y + 1][x - 1] === "S") ||
-					(grid[y - 1][x + 1] === "S" && grid[y + 1][x - 1] === "M"))
-			) {
-				total++;
-			}
-		}
-	}
-
-	return total;
-}
-
-export default { part1, part2 } satisfies Day;

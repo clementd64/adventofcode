@@ -7,6 +7,10 @@ export class Vector {
 	add(vector: Vector): Vector {
 		return new Vector(this.x + vector.x, this.y + vector.y);
 	}
+
+	sub(vector: Vector): Vector {
+		return new Vector(this.x - vector.x, this.y - vector.y);
+	}
 }
 
 export function vector(x: number, y: number) {

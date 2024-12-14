@@ -1,5 +1,5 @@
 // biome-ignore lint/suspicious/noExplicitAny: required for mixin
-type Constructor<T = NonNullable<unknown>> = new (...args: any[]) => T;
+type Constructor<T = NonNullable<unknown>> = abstract new (...args: any[]) => T;
 
 type Part = (input: string) => unknown;
 
