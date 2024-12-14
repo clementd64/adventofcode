@@ -32,7 +32,7 @@ if (file in puzzles && (part === "1" || part === "2")) {
 				: () => new (puzzles[file] as BaseConstructor)(input).part1();
 	} else {
 		run =
-			part === "2" && puzzles[file].part2 !== undefined
+			part === "2"
 				? puzzles[file].part2.bind(undefined, input)
 				: puzzles[file].part1.bind(undefined, input);
 	}

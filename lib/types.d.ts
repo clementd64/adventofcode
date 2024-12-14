@@ -11,7 +11,7 @@ interface Day {
 interface BaseInterface {
 	input: string;
 	part1(): unknown;
-	part2(): unknown;
+	part2?(): unknown;
 }
 
 interface BaseConstructor {
