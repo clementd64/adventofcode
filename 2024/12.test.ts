@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import run from "./12";
+import Runner from "./12";
 
 const sample1 = `AAAA
 BBCD
@@ -24,9 +24,9 @@ MIIISIJEEE
 MMMISSJEEE`;
 
 test("part1", () => {
-	expect(run.part1(sample1)).toBe(140);
-	expect(run.part1(sample2)).toBe(772);
-	expect(run.part1(sample3)).toBe(1930);
+	expect(new Runner(sample1).part1()).toBe(140);
+	expect(new Runner(sample2).part1()).toBe(772);
+	expect(new Runner(sample3).part1()).toBe(1930);
 });
 
 const sample4 = `EEEEE
@@ -43,9 +43,9 @@ ABBAAA
 AAAAAA`;
 
 test("part2", () => {
-	expect(run.part2(sample1)).toBe(80);
-	expect(run.part2(sample2)).toBe(436);
-	expect(run.part2(sample4)).toBe(236);
-	expect(run.part2(sample5)).toBe(368);
-	expect(run.part2(sample3)).toBe(1206);
+	expect(new Runner(sample1).part2()).toBe(80);
+	expect(new Runner(sample2).part2()).toBe(436);
+	expect(new Runner(sample4).part2()).toBe(236);
+	expect(new Runner(sample5).part2()).toBe(368);
+	expect(new Runner(sample3).part2()).toBe(1206);
 });

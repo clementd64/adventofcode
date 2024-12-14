@@ -1,111 +1,99 @@
+import Base from "../lib/base";
+import GridMixin from "../lib/grid-mixin";
+import { type Vector, vector } from "../lib/vector";
+
 interface Position {
-	pos: Vector;
-	direction: Vector;
+	position: Vector;
+	velocity: Vector;
 }
 
-function right(vector: Vector): Vector {
-	if (vector.x === 0 && vector.y === -1) {
-		return { x: 1, y: 0 };
+export default class extends GridMixin(Base) {
+	initial: Position;
+
+	right(v: Vector): Vector {
+		if (v.x === 0 && v.y === -1) {
+			return vector(1, 0);
+		}
+
+		if (v.x === 1 && v.y === 0) {
+			return vector(0, 1);
+		}
+
+		if (v.x === 0 && v.y === 1) {
+			return vector(-1, 0);
+		}
+
+		if (v.x === -1 && v.y === 0) {
+			return vector(0, -1);
+		}
 	}
 
-	if (vector.x === 1 && vector.y === 0) {
-		return { x: 0, y: 1 };
-	}
-
-	if (vector.x === 0 && vector.y === 1) {
-		return { x: -1, y: 0 };
-	}
-
-	if (vector.x === -1 && vector.y === 0) {
-		return { x: 0, y: -1 };
-	}
-}
-
-function getInitialPosition(grid: string[][]): Position {
-	for (let y = 0; y < grid.length; y++) {
-		for (let x = 0; x < grid[y].length; x++) {
-			if (grid[y][x] === "^") {
-				return {
-					pos: { x, y },
-					direction: { x: 0, y: -1 },
-				};
+	getInitialPosition() {
+		for (let y = 0; y < this.height; y++) {
+			for (let x = 0; x < this.width; x++) {
+				if (this.get(x, y) === "^") {
+					this.initial = {
+						position: vector(x, y),
+						velocity: vector(0, -1),
+					};
+				}
 			}
 		}
 	}
-}
 
-function* foreach(grid: string[][], initial: Position): Generator<Position> {
-	// deep copy
-	const pos: Position = {
-		pos: { ...initial.pos },
-		direction: { ...initial.direction },
-	};
-
-	while (
-		pos.pos.y >= 0 &&
-		pos.pos.x >= 0 &&
-		pos.pos.y < grid.length &&
-		pos.pos.x < grid[pos.pos.y].length
-	) {
-		const next = {
-			x: pos.pos.x + pos.direction.x,
-			y: pos.pos.y + pos.direction.y,
+	*foreach(): Generator<Position> {
+		// deep copy
+		const p: Position = {
+			position: vector(this.initial.position.x, this.initial.position.y),
+			velocity: vector(this.initial.velocity.x, this.initial.velocity.y),
 		};
 
-		if ((grid[next.y] ?? [])[next.x] === "#") {
-			pos.direction = right(pos.direction);
-		} else {
-			yield pos;
-			pos.pos = next;
-		}
-	}
-}
+		while (this.inGrid(p.position)) {
+			const next = p.position.add(p.velocity);
 
-function part1(input: string): number {
-	const grid = input.split("\n").map((v) => v.split(""));
-	const initial = getInitialPosition(grid);
-	for (const pos of foreach(grid, initial)) {
-		grid[pos.pos.y][pos.pos.x] = "X";
-	}
-	return grid.flat().reduce((a, v) => (v === "X" ? a + 1 : a), 0);
-}
-
-function part2(input: string): number {
-	const grid = input.split("\n").map((v) => v.split(""));
-	const initial = getInitialPosition(grid);
-	let total = 0;
-
-	// {
-	// 	pos: {
-	// 		x: initial.pos.x + initial.direction.x,
-	// 		y: initial.pos.y + initial.direction.y,
-	// 	},
-	// 	direction: initial.direction,
-	// }
-
-	const history = new Set<string>();
-	for (const pos of foreach(grid, initial)) {
-		grid[pos.pos.y][pos.pos.x] = "#";
-
-		const key = `${pos.pos.x},${pos.pos.y}`;
-		if (!history.has(key)) {
-			const h = new Set<string>();
-			for (const p of foreach(grid, initial)) {
-				const key = `${p.pos.x},${p.pos.y},${p.direction.x},${p.direction.y}`;
-				if (h.has(key)) {
-					total++;
-					break;
-				}
-				h.add(key);
+			if (this.get(next.x, next.y) === "#") {
+				p.velocity = this.right(p.velocity);
+			} else {
+				yield p;
+				p.position = next;
 			}
 		}
-
-		history.add(key);
-
-		grid[pos.pos.y][pos.pos.x] = "X";
 	}
 
-	return total;
-}
+	part1(): number {
+		this.getInitialPosition();
+		for (const p of this.foreach()) {
+			this.grid[p.position.y][p.position.x] = "X";
+		}
+		return this.grid.flat().reduce((a, v) => (v === "X" ? a + 1 : a), 0);
+	}
 
-export default { part1, part2 } satisfies Day;
+	part2(): number {
+		this.getInitialPosition();
+		let total = 0;
+		const history = new Set<string>();
+
+		for (const p of this.foreach()) {
+			const key = `${p.position.x},${p.position.y}`;
+			this.grid[p.position.y][p.position.x] = "#";
+
+			if (!history.has(key)) {
+				const h = new Set<string>();
+
+				for (const p of this.foreach()) {
+					const key = `${p.position.x},${p.position.y},${p.velocity.x},${p.velocity.y}`;
+					if (h.has(key)) {
+						total++;
+						break;
+					}
+					h.add(key);
+				}
+			}
+
+			history.add(key);
+			this.grid[p.position.y][p.position.x] = "X";
+		}
+
+		return total;
+	}
+}

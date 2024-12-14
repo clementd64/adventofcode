@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 import { existsSync, readFileSync } from "node:fs";
-const puzzles = import.meta.glob<Day | BaseConstructor>(
+const puzzles = import.meta.glob<BaseConstructor>(
 	["/2024/*.ts", "!/*/*.test.ts"],
 	{
 		import: "default",
@@ -23,22 +23,12 @@ if (file in puzzles && (part === "1" || part === "2")) {
 		? readFileSync(`input/${year}/${pad(day)}-${part}.txt`).toString()
 		: readFileSync(`input/${year}/${pad(day)}.txt`).toString();
 
-	let run: () => unknown;
-
-	if (typeof puzzles[file] === "function") {
-		run =
-			part === "2"
-				? () => new (puzzles[file] as BaseConstructor)(input).part2()
-				: () => new (puzzles[file] as BaseConstructor)(input).part1();
-	} else {
-		run =
-			part === "2"
-				? puzzles[file].part2.bind(undefined, input)
-				: puzzles[file].part1.bind(undefined, input);
-	}
-
 	const t0 = performance.now();
-	console.log(run());
+	console.log(
+		part === "2"
+			? new (puzzles[file] as BaseConstructor)(input).part2()
+			: new (puzzles[file] as BaseConstructor)(input).part1(),
+	);
 	const t1 = performance.now();
 	console.error(`took ${t1 - t0}ms`);
 }
