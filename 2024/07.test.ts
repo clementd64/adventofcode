@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import run from "./07";
+import Runner from "./07";
 
 const sample = `190: 10 19
 3267: 81 40 27
@@ -12,9 +12,9 @@ const sample = `190: 10 19
 292: 11 6 16 20`;
 
 test("part1", () => {
-	expect(run.part1(sample)).toBe(3749);
+	expect(new Runner(sample).part1()).toBe(3749);
 });
 
 test("part2", () => {
-	expect(run.part2(sample)).toBe(11387);
+	expect(new Runner(sample).part2()).toBe(11387);
 });

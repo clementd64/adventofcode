@@ -26,8 +26,10 @@ if (file in puzzles && (part === "1" || part === "2")) {
 	let run: () => unknown;
 
 	if (typeof puzzles[file] === "function") {
-		const c = new puzzles[file](input);
-		run = part === "2" ? c.part2.bind(c) : c.part1.bind(c);
+		run =
+			part === "2"
+				? () => new (puzzles[file] as BaseConstructor)(input).part2()
+				: () => new (puzzles[file] as BaseConstructor)(input).part1();
 	} else {
 		run =
 			part === "2" && puzzles[file].part2 !== undefined

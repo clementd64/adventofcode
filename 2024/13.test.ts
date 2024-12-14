@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import run from "./13";
+import Runner from "./13";
 
 const sample = `Button A: X+94, Y+34
 Button B: X+22, Y+67
@@ -18,5 +18,5 @@ Button B: X+27, Y+71
 Prize: X=18641, Y=10279`;
 
 test("part1", () => {
-	expect(run.part1(sample)).toBe(480);
+	expect(new Runner(sample).part1()).toBe(480);
 });

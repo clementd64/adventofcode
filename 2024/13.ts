@@ -1,45 +1,28 @@
-function part1(input: string): number {
-	let total = 0;
+import Base from "../lib/base";
 
-	for (const [xa, ya, xb, yb, x, y] of input
-		.matchAll(
-			/Button A: X\+(\d+), Y\+(\d+)\nButton B: X\+(\d+), Y\+(\d+)\nPrize: X=(\d+), Y=(\d+)/g,
-		)
-		.map((v) => v.slice(1).map(Number))) {
-		const r = xa * yb - xb * ya;
-		const a = (yb * x - xb * y) / r;
-		const b = (-ya * x + xa * y) / r;
+export default class extends Base {
+	compute(offset: number): number {
+		let total = 0;
 
-		if (Math.floor(a) !== a || Math.floor(b) !== b) {
-			continue;
+		for (const [xa, ya, xb, yb, x, y] of this.input
+			.matchAll(
+				/Button A: X\+(\d+), Y\+(\d+)\nButton B: X\+(\d+), Y\+(\d+)\nPrize: X=(\d+), Y=(\d+)/g,
+			)
+			.map((v) => v.slice(1).map(Number))) {
+			const r = xa * yb - xb * ya;
+			const a = (yb * (x + offset) - xb * (y + offset)) / r;
+			const b = (-ya * (x + offset) + xa * (y + offset)) / r;
+
+			if (Math.floor(a) !== a || Math.floor(b) !== b) {
+				continue;
+			}
+
+			total += a * 3 + b;
 		}
 
-		total += a * 3 + b;
+		return total;
 	}
 
-	return total;
+	part1 = this.compute.bind(this, 0);
+	part2 = this.compute.bind(this, 10000000000000);
 }
-
-function part2(input: string): number {
-	let total = 0;
-
-	for (const [xa, ya, xb, yb, x, y] of input
-		.matchAll(
-			/Button A: X\+(\d+), Y\+(\d+)\nButton B: X\+(\d+), Y\+(\d+)\nPrize: X=(\d+), Y=(\d+)/g,
-		)
-		.map((v) => v.slice(1).map(Number))) {
-		const r = xa * yb - xb * ya;
-		const a = (yb * (x + 10000000000000) - xb * (y + 10000000000000)) / r;
-		const b = (-ya * (x + 10000000000000) + xa * (y + 10000000000000)) / r;
-
-		if (Math.floor(a) !== a || Math.floor(b) !== b) {
-			continue;
-		}
-
-		total += a * 3 + b;
-	}
-
-	return total;
-}
-
-export default { part1, part2 } satisfies Day;

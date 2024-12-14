@@ -1,56 +1,53 @@
-function* compute1(values: number[]): Generator<number> {
-	const [a, b] = values;
+import Base from "../lib/base";
 
-	for (const op of [a + b, a * b]) {
-		if (values.length === 2) {
-			yield op;
-		} else {
-			yield* compute1([op, ...values.slice(2)]);
-		}
+export default class extends Base {
+	private *op1(a: number, b: number): Generator<number> {
+		yield a + b;
+		yield a * b;
 	}
 
-	return 0;
-}
-
-function* compute2(values: number[]): Generator<number> {
-	const [a, b] = values;
-
-	for (const op of [
-		a + b,
-		a * b,
-		a * 10 ** Math.floor(Math.log10(b) + 1) + b,
-	]) {
-		if (values.length === 2) {
-			yield op;
-		} else {
-			yield* compute2([op, ...values.slice(2)]);
-		}
+	private *op2(a: number, b: number): Generator<number> {
+		yield a + b;
+		yield a * b;
+		yield a * 10 ** Math.floor(Math.log10(b) + 1) + b;
 	}
-}
 
-function run(
-	compute: (values: number[]) => Generator<number>,
-	input: string,
-): number {
-	let total = 0;
+	private *compute(
+		op: (a: number, b: number) => Generator<number>,
+		values: number[],
+	): Generator<number> {
+		const [a, b] = values;
 
-	for (const line of input.split("\n")) {
-		const [expectedOut, rawValues] = line.split(": ");
-		const expected = Number(expectedOut);
-		const values = rawValues.split(" ").map(Number);
-
-		for (const v of compute(values)) {
-			if (expected === v) {
-				total += expected;
-				break;
+		for (const v of op(a, b)) {
+			if (values.length === 2) {
+				yield v;
+			} else {
+				yield* this.compute(op, [v, ...values.slice(2)]);
 			}
 		}
+
+		return 0;
 	}
 
-	return total;
-}
+	private run(op: (a: number, b: number) => Generator<number>): number {
+		let total = 0;
 
-export default {
-	part1: run.bind(null, compute1),
-	part2: run.bind(null, compute2),
-} satisfies Day;
+		for (const line of this.input.split("\n")) {
+			const [expectedOut, rawValues] = line.split(": ");
+			const expected = Number(expectedOut);
+			const values = rawValues.split(" ").map(Number);
+
+			for (const v of this.compute(op, values)) {
+				if (expected === v) {
+					total += expected;
+					break;
+				}
+			}
+		}
+
+		return total;
+	}
+
+	part1 = this.run.bind(this, this.op1);
+	part2 = this.run.bind(this, this.op2);
+}
