@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 import { existsSync, readFileSync } from "node:fs";
+
 const puzzles = import.meta.glob<BaseConstructor>(
 	["/2024/*.ts", "!/*/*.test.ts"],
 	{

@@ -43,10 +43,10 @@ export default class extends Base {
 		const mw = Math.floor(width / 2);
 		const mh = Math.floor(height / 2);
 		const quadrants: Record<0 | 1 | 2 | 3, number> = {
-			[0]: 0,
-			[1]: 0,
-			[2]: 0,
-			[3]: 0,
+			0: 0,
+			1: 0,
+			2: 0,
+			3: 0,
 		};
 
 		for (const robot of this.robots) {
