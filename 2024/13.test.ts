@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "bun:test";
 import Runner from "./13";
 
 const sample = `Button A: X+94, Y+34

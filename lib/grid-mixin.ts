@@ -7,7 +7,7 @@ export default <T extends Constructor<BaseInterface>>(Base: T) => {
 			.map((v) => v.split(""));
 
 		protected get width(): number {
-			return this.grid[0].length;
+			return this.grid[0]?.length ?? 0;
 		}
 
 		protected get height(): number {

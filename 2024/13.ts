@@ -8,7 +8,9 @@ export default class extends Base {
 			.matchAll(
 				/Button A: X\+(\d+), Y\+(\d+)\nButton B: X\+(\d+), Y\+(\d+)\nPrize: X=(\d+), Y=(\d+)/g,
 			)
-			.map((v) => v.slice(1).map(Number))) {
+			.map((v) => v.slice(1).map(Number)) as Iterable<
+			[number, number, number, number, number, number]
+		>) {
 			const r = xa * yb - xb * ya;
 			const a = (yb * (x + offset) - xb * (y + offset)) / r;
 			const b = (-ya * (x + offset) + xa * (y + offset)) / r;

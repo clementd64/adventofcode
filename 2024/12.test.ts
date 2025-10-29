@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "bun:test";
 import Runner from "./12";
 
 const sample1 = `AAAA

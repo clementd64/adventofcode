@@ -19,7 +19,7 @@ export default class extends Base {
 
 		let distance = 0;
 		for (let i = 0; i < this.list1.length; i++) {
-			distance += Math.abs(this.list1[i] - this.list2[i]);
+			distance += Math.abs(this.list1[i]! - this.list2[i]!);
 		}
 		return distance;
 	}
@@ -30,7 +30,7 @@ export default class extends Base {
 		let similarity = 0;
 		for (let i = 0; i < this.list1.length; i++) {
 			similarity +=
-				this.list1[i] * this.list2.filter((v) => v === this.list1[i]).length;
+				this.list1[i]! * this.list2.filter((v) => v === this.list1[i]).length;
 		}
 		return similarity;
 	}

@@ -84,7 +84,7 @@ export default class extends Base {
 				);
 
 				pos.add(`${position.x},${position.y}`);
-				grid[position.y][position.x] = "#";
+				grid[position.y]![position.x] = "#";
 			}
 
 			if (pos.size === this.robots.length) {

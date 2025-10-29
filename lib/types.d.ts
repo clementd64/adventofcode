@@ -4,7 +4,7 @@ type Constructor<T = NonNullable<unknown>> = abstract new (...args: any[]) => T;
 interface BaseInterface {
 	input: string;
 	part1(): unknown;
-	part2?(): unknown;
+	part2(): unknown;
 }
 
 interface BaseConstructor {
