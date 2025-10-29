@@ -18,7 +18,7 @@ export default class extends Base {
 	): Generator<number> {
 		const [a, b] = values;
 
-		for (const v of op(a, b)) {
+		for (const v of op(a!, b!)) {
 			if (values.length === 2) {
 				yield v;
 			} else {
@@ -33,7 +33,7 @@ export default class extends Base {
 		let total = 0;
 
 		for (const line of this.input.split("\n")) {
-			const [expectedOut, rawValues] = line.split(": ");
+			const [expectedOut, rawValues] = line.split(": ") as [string, string];
 			const expected = Number(expectedOut);
 			const values = rawValues.split(" ").map(Number);
 

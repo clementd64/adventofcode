@@ -4,7 +4,7 @@ if (process.argv.length !== 5) {
 }
 
 const pad = (v: string) => v.padStart(2, "0");
-const [year, day, part] = process.argv.slice(2);
+const [year, day, part] = process.argv.slice(2) as [string, string, "1" | "2"];
 
 const Class: BaseConstructor = await import(`./${year}/${pad(day)}.ts`);
 

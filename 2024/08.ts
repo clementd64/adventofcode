@@ -13,10 +13,10 @@ export default class extends GridMixin(Base) {
 	parseFrequencies() {
 		for (let y = 0; y < this.height; y++) {
 			for (let x = 0; x < this.width; x++) {
-				const antenna = this.get(x, y);
+				const antenna = this.get(x, y)!;
 				if (antenna !== ".") {
 					this.frequencies[antenna] ??= [];
-					this.frequencies[antenna].push(vector(x, y));
+					this.frequencies[antenna]!.push(vector(x, y));
 				}
 			}
 		}
@@ -28,8 +28,8 @@ export default class extends GridMixin(Base) {
 		for (const antennas of Object.values(this.frequencies)) {
 			for (let i = 0; i < antennas.length - 1; i++) {
 				for (let j = i + 1; j < antennas.length; j++) {
-					const a = antennas[i];
-					const b = antennas[j];
+					const a = antennas[i]!;
+					const b = antennas[j]!;
 					const delta = b.sub(a);
 					const c = a.sub(delta);
 					const d = b.add(delta);
@@ -54,8 +54,8 @@ export default class extends GridMixin(Base) {
 		for (const antennas of Object.values(this.frequencies)) {
 			for (let i = 0; i < antennas.length - 1; i++) {
 				for (let j = i + 1; j < antennas.length; j++) {
-					const a = antennas[i];
-					const b = antennas[j];
+					const a = antennas[i]!;
+					const b = antennas[j]!;
 					const delta = b.sub(a);
 
 					this.add(a);

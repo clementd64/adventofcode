@@ -18,7 +18,7 @@ export default class extends Base {
 		let total = 0;
 		for (let i = 0; i < part.length; i += 2) {
 			if (enabled) {
-				total += this.compute(part[i]);
+				total += this.compute(part[i]!);
 			}
 
 			enabled = part[i + 1] === "do()";

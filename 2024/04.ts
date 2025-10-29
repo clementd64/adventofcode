@@ -9,7 +9,7 @@ export default class extends GridMixin(Base) {
 		for (let y = 0; y < this.height; y++) {
 			for (let x = 0; x < this.width - 3; x++) {
 				const word =
-					this.get(x, y) +
+					this.get(x, y)! +
 					this.get(x + 1, y) +
 					this.get(x + 2, y) +
 					this.get(x + 3, y);
@@ -23,7 +23,7 @@ export default class extends GridMixin(Base) {
 		for (let y = 0; y < this.height - 3; y++) {
 			for (let x = 0; x < this.width; x++) {
 				const word =
-					this.get(x, y) +
+					this.get(x, y)! +
 					this.get(x, y + 1) +
 					this.get(x, y + 2) +
 					this.get(x, y + 3);
@@ -37,7 +37,7 @@ export default class extends GridMixin(Base) {
 		for (let y = 0; y < this.height - 3; y++) {
 			for (let x = 0; x < this.width - 3; x++) {
 				const word =
-					this.get(x, y + 3) +
+					this.get(x, y + 3)! +
 					this.get(x + 1, y + 2) +
 					this.get(x + 2, y + 1) +
 					this.get(x + 3, y);
@@ -51,7 +51,7 @@ export default class extends GridMixin(Base) {
 		for (let y = 0; y < this.height - 3; y++) {
 			for (let x = 0; x < this.width - 3; x++) {
 				const word =
-					this.get(x, y) +
+					this.get(x, y)! +
 					this.get(x + 1, y + 1) +
 					this.get(x + 2, y + 2) +
 					this.get(x + 3, y + 3);

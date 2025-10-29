@@ -8,7 +8,10 @@ interface Position {
 }
 
 export default class extends GridMixin(Base) {
-	initial: Position;
+	initial: Position = {
+		position: vector(0, 0),
+		velocity: vector(0, 0),
+	};
 
 	right(v: Vector): Vector {
 		if (v.x === 0 && v.y === -1) {
@@ -26,6 +29,8 @@ export default class extends GridMixin(Base) {
 		if (v.x === -1 && v.y === 0) {
 			return vector(0, -1);
 		}
+
+		throw new Error("Invalid velocity");
 	}
 
 	getInitialPosition() {
@@ -63,7 +68,7 @@ export default class extends GridMixin(Base) {
 	part1(): number {
 		this.getInitialPosition();
 		for (const p of this.foreach()) {
-			this.grid[p.position.y][p.position.x] = "X";
+			this.grid[p.position.y]![p.position.x] = "X";
 		}
 		return this.grid.flat().reduce((a, v) => (v === "X" ? a + 1 : a), 0);
 	}
@@ -75,7 +80,7 @@ export default class extends GridMixin(Base) {
 
 		for (const p of this.foreach()) {
 			const key = `${p.position.x},${p.position.y}`;
-			this.grid[p.position.y][p.position.x] = "#";
+			this.grid[p.position.y]![p.position.x] = "#";
 
 			if (!history.has(key)) {
 				const h = new Set<string>();
@@ -91,7 +96,7 @@ export default class extends GridMixin(Base) {
 			}
 
 			history.add(key);
-			this.grid[p.position.y][p.position.x] = "X";
+			this.grid[p.position.y]![p.position.x] = "X";
 		}
 
 		return total;
