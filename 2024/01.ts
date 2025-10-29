@@ -1,4 +1,4 @@
-import Base from "../lib/base";
+import { Base } from "$lib";
 
 export default class extends Base {
 	private list1: number[] = [];

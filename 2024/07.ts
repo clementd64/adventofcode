@@ -1,4 +1,4 @@
-import Base from "../lib/base";
+import { Base } from "$lib";
 
 export default class extends Base {
 	private *op1(a: number, b: number): Generator<number> {

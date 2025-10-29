@@ -1,5 +1,4 @@
-import Base from "../lib/base";
-import GridMixin from "../lib/grid-mixin";
+import { Base, GridMixin } from "$lib";
 
 interface Region {
 	area: number;

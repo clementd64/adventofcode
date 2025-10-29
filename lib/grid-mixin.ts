@@ -1,4 +1,4 @@
-import type { Vector } from "./vector";
+import type { Vector } from "$lib";
 
 export default <T extends Constructor<BaseInterface>>(Base: T) => {
 	abstract class Mixin extends Base {

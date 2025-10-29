@@ -2,6 +2,9 @@
 	"name": "aoc",
 	"private": true,
 	"type": "module",
+	"scripts": {
+		"lint": "biome ci && tsc && bun test"
+	},
 	"devDependencies": {
 		"@types/bun": "latest"
 	},

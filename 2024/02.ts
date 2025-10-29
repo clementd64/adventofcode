@@ -1,4 +1,4 @@
-import Base from "../lib/base";
+import { Base } from "$lib";
 
 export default class extends Base {
 	isSafe(levels: number[], min: number, max: number): boolean {
