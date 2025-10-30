@@ -6,9 +6,13 @@ if (process.argv.length !== 5) {
 const pad = (v: string) => v.padStart(2, "0");
 const [year, day, part] = process.argv.slice(2) as [string, string, "1" | "2"];
 
-const Class: BaseConstructor = await import(`./${year}/${pad(day)}.ts`);
+const { default: Class }: { default: BaseConstructor } = await import(
+	`./${year}/${pad(day)}.ts`
+);
 
-const input = await Bun.file(`input/${year}/${pad(day)}-${part}.txt`).text();
+const input = (await Bun.file(`input/${year}/${pad(day)}-${part}.txt`).exists())
+	? await Bun.file(`input/${year}/${pad(day)}-${part}.txt`).text()
+	: await Bun.file(`input/${year}/${pad(day)}.txt`).text();
 
 const t0 = performance.now();
 console.log(part === "2" ? new Class(input).part2() : new Class(input).part1());
