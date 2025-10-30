@@ -21,7 +21,9 @@
 				"[jsonc]": {
 					"editor.defaultFormatter": "biomejs.biome"
 				},
-				"github.copilot.enable": false
+				"github.copilot.enable": {
+					"*": false
+				}
 			}
 		}
 	}
