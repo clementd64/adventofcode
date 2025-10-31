@@ -1,7 +1,11 @@
 import { Vector, vector } from "$lib";
 
-export class Grid {
-	constructor(public readonly grid: string[][]) {}
+export class Grid<T> {
+	constructor(public readonly grid: (T | undefined)[][]) {}
+
+	static new<T>(x: number, y: number): Grid<T> {
+		return new Grid(Array.from({ length: y }, () => Array.from({ length: x })));
+	}
 
 	get width(): number {
 		return this.grid[0]?.length ?? 0;
@@ -11,9 +15,9 @@ export class Grid {
 		return this.grid.length;
 	}
 
-	get(x: number, y: number): string | undefined;
-	get(vector: Vector): string | undefined;
-	get(x: number | Vector, y?: number): string | undefined {
+	get(x: number, y: number): T | undefined;
+	get(vector: Vector): T | undefined;
+	get(x: number | Vector, y?: number): T | undefined {
 		if (x instanceof Vector) {
 			return (this.grid[x.y] ?? [])[x.x];
 		}
@@ -21,15 +25,15 @@ export class Grid {
 		return (this.grid[y!] ?? [])[x];
 	}
 
-	set(x: number, y: number, value: string): void;
-	set(vector: Vector, value: string): void;
-	set(a: number | Vector, b?: number | string, c?: string): void {
+	set(x: number, y: number, value: T | undefined): void;
+	set(vector: Vector, value: T | undefined): void;
+	set(a: number | Vector, b?: number | T, c?: T | undefined): void {
 		if (a instanceof Vector && this.grid[a.y]) {
-			this.grid[a.y]![a.x] = b as string;
+			this.grid[a.y]![a.x] = b as T;
 		}
 
 		if (this.grid[b as number]) {
-			this.grid[b as number]![a as number] = c as string;
+			this.grid[b as number]![a as number] = c as T;
 		}
 	}
 
@@ -42,7 +46,7 @@ export class Grid {
 		);
 	}
 
-	forEach(callback: (value: string, vector: Vector) => void): void {
+	forEach(callback: (value: T, vector: Vector) => void): void {
 		for (let y = 0; y < this.height; y++) {
 			for (let x = 0; x < this.width; x++) {
 				callback(this.grid[y]![x]!, vector(x, y));
@@ -50,10 +54,10 @@ export class Grid {
 		}
 	}
 
-	reduce<T>(
-		callback: (previous: T, value: string, vector: Vector) => T,
-		initial: T,
-	): T {
+	reduce<U>(
+		callback: (previous: U, value: T, vector: Vector) => U,
+		initial: U,
+	): U {
 		let current = initial;
 		for (let y = 0; y < this.height; y++) {
 			for (let x = 0; x < this.width; x++) {

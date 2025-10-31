@@ -16,3 +16,12 @@ export class Vector {
 export function vector(x: number, y: number) {
 	return new Vector(x, y);
 }
+
+export const TOP = vector(0, -1);
+export const BOTTOM = vector(0, 1);
+export const LEFT = vector(-1, 0);
+export const RIGHT = vector(1, 0);
+export const TOP_LEFT = vector(-1, -1);
+export const TOP_RIGHT = vector(1, -1);
+export const BOTTOM_LEFT = vector(-1, 1);
+export const BOTTOM_RIGHT = vector(1, 1);

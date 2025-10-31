@@ -1,4 +1,16 @@
-import { Base, GridMixin } from "$lib";
+import {
+	Base,
+	BOTTOM,
+	BOTTOM_LEFT,
+	BOTTOM_RIGHT,
+	Grid,
+	GridMixin,
+	LEFT,
+	RIGHT,
+	TOP,
+	TOP_LEFT,
+	TOP_RIGHT,
+} from "$lib";
 
 interface Region {
 	area: number;
@@ -6,41 +18,38 @@ interface Region {
 }
 
 export default class extends GridMixin(Base) {
-	field: symbol[][] = [];
+	field = Grid.new<symbol>(this.width, this.height);
 	regions = new Map<symbol, Region>();
 
 	buildRegions() {
 		for (let y = 0; y < this.height; y++) {
-			this.field[y] ??= [];
 			for (let x = 0; x < this.width; x++) {
 				// propagate from left
 				if (this.get(x, y) === this.get(x - 1, y)) {
-					this.field[y]![x] = this.field[y]![x - 1]!;
+					this.field.set(x, y, this.field.get(x - 1, y));
 				}
 
 				// propagate from top
 				if (y > 0 && this.get(x, y) === this.get(x, y - 1)) {
-					if (this.field[y]![x] === undefined) {
+					if (this.field.get(x, y) === undefined) {
 						// not propagated from left
-						this.field[y]![x] = this.field[y - 1]![x]!;
+						this.field.set(x, y, this.field.get(x, y - 1));
 						continue;
 					}
 
 					// forward left propagation to top
-					if (this.field[y]![x] !== this.field[y - 1]![x]) {
-						const toReplace = this.field[y - 1]![x];
-						for (let i = 0; i < this.field.length; i++) {
-							for (let j = 0; j < this.field[i]!.length; j++) {
-								if (this.field[i]![j] === toReplace) {
-									this.field[i]![j] = this.field[y]![x]!;
-								}
+					if (this.field.get(x, y) !== this.field.get(x, y - 1)) {
+						const toReplace = this.field.get(x, y - 1);
+						this.field.forEach((value, vector) => {
+							if (value === toReplace) {
+								this.field.set(vector, this.field.get(x, y));
 							}
-						}
+						});
 					}
 				}
 
-				if (this.field[y]![x] === undefined) {
-					this.field[y]![x] = Symbol(this.get(x, y));
+				if (this.field.get(x, y) === undefined) {
+					this.field.set(x, y, Symbol(this.get(x, y)));
 				}
 			}
 		}
@@ -56,36 +65,32 @@ export default class extends GridMixin(Base) {
 	part1(): number {
 		this.buildRegions();
 
-		for (let y = 0; y < this.field.length; y++) {
-			for (let x = 0; x < this.field[y]!.length; x++) {
-				const current = this.field[y]![x]!;
-
-				if (!this.regions.has(current)) {
-					this.regions.set(current, { area: 0, perimeter: 0 });
-				}
-				this.regions.get(current)!.area++;
-
-				const neighbor = {
-					top: (this.field[y - 1] ?? [])[x],
-					bottom: (this.field[y + 1] ?? [])[x],
-					left: this.field[y]![x - 1],
-					right: this.field[y]![x + 1],
-				};
-
-				if (current !== neighbor.top) {
-					this.regions.get(current)!.perimeter++;
-				}
-				if (current !== neighbor.right) {
-					this.regions.get(current)!.perimeter++;
-				}
-				if (current !== neighbor.bottom) {
-					this.regions.get(current)!.perimeter++;
-				}
-				if (current !== neighbor.left) {
-					this.regions.get(current)!.perimeter++;
-				}
+		this.field.forEach((value, c) => {
+			if (!this.regions.has(value)) {
+				this.regions.set(value, { area: 0, perimeter: 0 });
 			}
-		}
+			this.regions.get(value)!.area++;
+
+			const neighbor = {
+				top: this.field.get(c.add(TOP)),
+				bottom: this.field.get(c.add(BOTTOM)),
+				left: this.field.get(c.add(LEFT)),
+				right: this.field.get(c.add(RIGHT)),
+			};
+
+			if (value !== neighbor.top) {
+				this.regions.get(value)!.perimeter++;
+			}
+			if (value !== neighbor.right) {
+				this.regions.get(value)!.perimeter++;
+			}
+			if (value !== neighbor.bottom) {
+				this.regions.get(value)!.perimeter++;
+			}
+			if (value !== neighbor.left) {
+				this.regions.get(value)!.perimeter++;
+			}
+		});
 
 		return this.regionsPrice();
 	}
@@ -93,60 +98,56 @@ export default class extends GridMixin(Base) {
 	part2(): number {
 		this.buildRegions();
 
-		for (let y = 0; y < this.field.length; y++) {
-			for (let x = 0; x < this.field[y]!.length; x++) {
-				const current = this.field[y]![x]!;
-
-				if (!this.regions.has(current)) {
-					this.regions.set(current, { area: 0, perimeter: 0 });
-				}
-				this.regions.get(current)!.area++;
-
-				const neighbor = {
-					top: (this.field[y - 1] ?? [])[x],
-					bottom: (this.field[y + 1] ?? [])[x],
-					left: this.field[y]![x - 1],
-					right: this.field[y]![x + 1],
-					top_left: (this.field[y - 1] ?? [])[x - 1],
-					top_right: (this.field[y - 1] ?? [])[x + 1],
-					bottom_left: (this.field[y + 1] ?? [])[x - 1],
-					bottom_right: (this.field[y + 1] ?? [])[x + 1],
-				};
-
-				if (
-					(current !== neighbor.top && current !== neighbor.left) ||
-					(current === neighbor.top &&
-						current === neighbor.left &&
-						current !== neighbor.top_left)
-				) {
-					this.regions.get(current)!.perimeter++;
-				}
-				if (
-					(current !== neighbor.top && current !== neighbor.right) ||
-					(current === neighbor.top &&
-						current === neighbor.right &&
-						current !== neighbor.top_right)
-				) {
-					this.regions.get(current)!.perimeter++;
-				}
-				if (
-					(current !== neighbor.bottom && current !== neighbor.left) ||
-					(current === neighbor.bottom &&
-						current === neighbor.left &&
-						current !== neighbor.bottom_left)
-				) {
-					this.regions.get(current)!.perimeter++;
-				}
-				if (
-					(current !== neighbor.bottom && current !== neighbor.right) ||
-					(current === neighbor.bottom &&
-						current === neighbor.right &&
-						current !== neighbor.bottom_right)
-				) {
-					this.regions.get(current)!.perimeter++;
-				}
+		this.field.forEach((value, c) => {
+			if (!this.regions.has(value)) {
+				this.regions.set(value, { area: 0, perimeter: 0 });
 			}
-		}
+			this.regions.get(value)!.area++;
+
+			const neighbor = {
+				top: this.field.get(c.add(TOP)),
+				bottom: this.field.get(c.add(BOTTOM)),
+				left: this.field.get(c.add(LEFT)),
+				right: this.field.get(c.add(RIGHT)),
+				top_left: this.field.get(c.add(TOP_LEFT)),
+				top_right: this.field.get(c.add(TOP_RIGHT)),
+				bottom_left: this.field.get(c.add(BOTTOM_LEFT)),
+				bottom_right: this.field.get(c.add(BOTTOM_RIGHT)),
+			};
+
+			if (
+				(value !== neighbor.top && value !== neighbor.left) ||
+				(value === neighbor.top &&
+					value === neighbor.left &&
+					value !== neighbor.top_left)
+			) {
+				this.regions.get(value)!.perimeter++;
+			}
+			if (
+				(value !== neighbor.top && value !== neighbor.right) ||
+				(value === neighbor.top &&
+					value === neighbor.right &&
+					value !== neighbor.top_right)
+			) {
+				this.regions.get(value)!.perimeter++;
+			}
+			if (
+				(value !== neighbor.bottom && value !== neighbor.left) ||
+				(value === neighbor.bottom &&
+					value === neighbor.left &&
+					value !== neighbor.bottom_left)
+			) {
+				this.regions.get(value)!.perimeter++;
+			}
+			if (
+				(value !== neighbor.bottom && value !== neighbor.right) ||
+				(value === neighbor.bottom &&
+					value === neighbor.right &&
+					value !== neighbor.bottom_right)
+			) {
+				this.regions.get(value)!.perimeter++;
+			}
+		});
 
 		return this.regionsPrice();
 	}
