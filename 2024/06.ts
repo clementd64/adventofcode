@@ -32,16 +32,14 @@ export default class extends GridMixin(Base) {
 	}
 
 	getInitialPosition() {
-		for (let y = 0; y < this.height; y++) {
-			for (let x = 0; x < this.width; x++) {
-				if (this.get(x, y) === "^") {
-					this.initial = {
-						position: vector(x, y),
-						velocity: vector(0, -1),
-					};
-				}
+		this.forEach((value, v) => {
+			if (value === "^") {
+				this.initial = {
+					position: v,
+					velocity: vector(0, -1),
+				};
 			}
-		}
+		});
 	}
 
 	*foreach(): Generator<Position> {
@@ -54,7 +52,7 @@ export default class extends GridMixin(Base) {
 		while (this.inGrid(p.position)) {
 			const next = p.position.add(p.velocity);
 
-			if (this.get(next.x, next.y) === "#") {
+			if (this.get(next) === "#") {
 				p.velocity = this.right(p.velocity);
 			} else {
 				yield p;
@@ -66,7 +64,7 @@ export default class extends GridMixin(Base) {
 	part1(): number {
 		this.getInitialPosition();
 		for (const p of this.foreach()) {
-			this.grid[p.position.y]![p.position.x] = "X";
+			this.set(p.position, "X");
 		}
 		return this.grid.flat().reduce((a, v) => (v === "X" ? a + 1 : a), 0);
 	}
@@ -78,7 +76,7 @@ export default class extends GridMixin(Base) {
 
 		for (const p of this.foreach()) {
 			const key = `${p.position.x},${p.position.y}`;
-			this.grid[p.position.y]![p.position.x] = "#";
+			this.set(p.position, "#");
 
 			if (!history.has(key)) {
 				const h = new Set<string>();
@@ -94,7 +92,7 @@ export default class extends GridMixin(Base) {
 			}
 
 			history.add(key);
-			this.grid[p.position.y]![p.position.x] = "X";
+			this.set(p.position, "X");
 		}
 
 		return total;

@@ -22,14 +22,12 @@ export default class extends GridMixin(Base) {
 			}
 		};
 
-		for (let x = 0; x < this.width; x++) {
-			for (let y = 0; y < this.height; y++) {
-				if (this.get(x, y) !== "0") continue;
-				sx = x;
-				sy = y;
-				walk(0, x, y);
-			}
-		}
+		this.forEach((value, vector) => {
+			if (value !== "0") return;
+			sx = vector.x;
+			sy = vector.y;
+			walk(0, vector.x, vector.y);
+		});
 
 		return trails.size;
 	}
@@ -53,14 +51,9 @@ export default class extends GridMixin(Base) {
 			return total;
 		};
 
-		let total = 0;
-		for (let x = 0; x < this.width; x++) {
-			for (let y = 0; y < this.height; y++) {
-				if (this.get(x, y) !== "0") continue;
-				total += walk(0, x, y);
-			}
-		}
-
-		return total;
+		return this.reduce(
+			(a, v, vector) => (v === "0" ? a + walk(0, vector.x, vector.y) : a),
+			0,
+		);
 	}
 }

@@ -1,4 +1,4 @@
-import { Base, GridMixin, type Vector, vector } from "$lib";
+import { Base, GridMixin, type Vector } from "$lib";
 
 export default class extends GridMixin(Base) {
 	readonly frequencies: Record<string, Vector[]> = {};
@@ -9,15 +9,12 @@ export default class extends GridMixin(Base) {
 	}
 
 	parseFrequencies() {
-		for (let y = 0; y < this.height; y++) {
-			for (let x = 0; x < this.width; x++) {
-				const antenna = this.get(x, y)!;
-				if (antenna !== ".") {
-					this.frequencies[antenna] ??= [];
-					this.frequencies[antenna]!.push(vector(x, y));
-				}
+		this.forEach((antenna, vector) => {
+			if (antenna !== ".") {
+				this.frequencies[antenna] ??= [];
+				this.frequencies[antenna]!.push(vector);
 			}
-		}
+		});
 	}
 
 	part1(): number {
