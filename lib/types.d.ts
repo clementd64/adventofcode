@@ -8,5 +8,5 @@ interface BaseInterface {
 }
 
 interface BaseConstructor {
-	new (input: string): BaseInterface;
+	new (input: string, part?: 1 | 2): BaseInterface;
 }

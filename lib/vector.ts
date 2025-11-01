@@ -11,6 +11,10 @@ export class Vector {
 	sub(vector: Vector): Vector {
 		return new Vector(this.x - vector.x, this.y - vector.y);
 	}
+
+	toString(): string {
+		return `vector(${this.x}, ${this.y})`;
+	}
 }
 
 export function vector(x: number, y: number) {

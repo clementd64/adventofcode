@@ -15,6 +15,8 @@ const input = (await Bun.file(`input/${year}/${pad(day)}-${part}.txt`).exists())
 	: await Bun.file(`input/${year}/${pad(day)}.txt`).text();
 
 const t0 = performance.now();
-console.log(part === "2" ? new Class(input).part2() : new Class(input).part1());
+console.log(
+	part === "2" ? new Class(input, 2).part2() : new Class(input, 1).part1(),
+);
 const t1 = performance.now();
 console.error(`took ${t1 - t0}ms`);

@@ -37,6 +37,12 @@ export class Grid<T> {
 		}
 	}
 
+	swap(a: Vector, b: Vector): void {
+		const c = this.get(a);
+		this.set(a, this.get(b));
+		this.set(b, c);
+	}
+
 	inGrid(vector: Vector): boolean {
 		return (
 			vector.x >= 0 &&
@@ -66,11 +72,19 @@ export class Grid<T> {
 		}
 		return current;
 	}
+
+	print(): void {
+		console.log(this.grid.map((v) => v.join("")).join("\n"));
+	}
 }
 
 export default <T extends Constructor<BaseInterface>>(Base: T) => {
 	abstract class Mixin extends Base {
-		readonly #grid = new Grid(this.input.split("\n").map((v) => v.split("")));
+		readonly #grid = new Grid(this.gridFromInput());
+
+		protected gridFromInput(): string[][] {
+			return this.input.split("\n").map((v) => v.split(""));
+		}
 
 		protected get grid() {
 			return this.#grid.grid;
@@ -86,9 +100,11 @@ export default <T extends Constructor<BaseInterface>>(Base: T) => {
 
 		protected get = this.#grid.get;
 		protected set = this.#grid.set;
+		protected swap = this.#grid.swap;
 		protected inGrid = this.#grid.inGrid;
 		protected forEach = this.#grid.forEach;
 		protected reduce = this.#grid.reduce;
+		protected printGrid = this.#grid.print;
 	}
 	return Mixin;
 };
