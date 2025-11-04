@@ -11,26 +11,6 @@ export default class extends GridMixin(Base) {
 		velocity: vector(0, 0),
 	};
 
-	right(v: Vector): Vector {
-		if (v.x === 0 && v.y === -1) {
-			return vector(1, 0);
-		}
-
-		if (v.x === 1 && v.y === 0) {
-			return vector(0, 1);
-		}
-
-		if (v.x === 0 && v.y === 1) {
-			return vector(-1, 0);
-		}
-
-		if (v.x === -1 && v.y === 0) {
-			return vector(0, -1);
-		}
-
-		throw new Error("Invalid velocity");
-	}
-
 	getInitialPosition() {
 		this.forEach((value, v) => {
 			if (value === "^") {
@@ -53,7 +33,7 @@ export default class extends GridMixin(Base) {
 			const next = p.position.add(p.velocity);
 
 			if (this.get(next) === "#") {
-				p.velocity = this.right(p.velocity);
+				p.velocity = p.velocity.right;
 			} else {
 				yield p;
 				p.position = next;

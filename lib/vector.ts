@@ -12,6 +12,22 @@ export class Vector {
 		return new Vector(this.x - vector.x, this.y - vector.y);
 	}
 
+	eq(vector: Vector): boolean {
+		return this.x === vector.x && this.y === vector.y;
+	}
+
+	distance(vector: Vector): number {
+		return Math.sqrt((this.x - vector.x) ** 2 + (this.y - vector.y) ** 2);
+	}
+
+	get right() {
+		return vector(-this.y, this.x);
+	}
+
+	get left() {
+		return vector(this.y, -this.x);
+	}
+
 	toString(): string {
 		return `vector(${this.x}, ${this.y})`;
 	}
