@@ -4,7 +4,11 @@ export class Grid<T> {
 	constructor(public readonly grid: (T | undefined)[][]) {}
 
 	static new<T>(x: number, y: number): Grid<T> {
-		return new Grid(Array.from({ length: y }, () => Array.from({ length: x })));
+		return new Grid(Grid.generate(x, y));
+	}
+
+	static generate<T>(x: number, y: number) {
+		return Array.from({ length: y }, () => Array.from<T>({ length: x }));
 	}
 
 	get width(): number {
