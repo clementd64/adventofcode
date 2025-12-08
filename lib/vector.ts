@@ -45,3 +45,31 @@ export const TOP_LEFT = vector(-1, -1);
 export const TOP_RIGHT = vector(1, -1);
 export const BOTTOM_LEFT = vector(-1, 1);
 export const BOTTOM_RIGHT = vector(1, 1);
+
+export class Vector3 {
+	constructor(
+		public readonly x: number,
+		public readonly y: number,
+		public readonly z: number,
+	) {}
+
+	eq(vector: Vector3): boolean {
+		return this.x === vector.x && this.y === vector.y && this.z === vector.z;
+	}
+
+	distance(vector: Vector3): number {
+		return Math.sqrt(
+			(this.x - vector.x) ** 2 +
+				(this.y - vector.y) ** 2 +
+				(this.z - vector.z) ** 2,
+		);
+	}
+
+	toString(): string {
+		return `vector(${this.x}, ${this.y}, ${this.z})`;
+	}
+}
+
+export function vector3(x: number, y: number, z: number) {
+	return new Vector3(x, y, z);
+}
