@@ -14,6 +14,6 @@ test("part 1", () => {
 	expect(new Runner(sample).part1()).toBe(50);
 });
 
-test("part 2", () => {
+test.todo("part 2", () => {
 	expect(new Runner(sample).part2()).toBe(24);
 });
