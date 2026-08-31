@@ -6,7 +6,7 @@
 		"lint": "biome ci && tsc && bun test"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.9",
+		"@biomejs/biome": "2.5.11",
 		"@types/bun": "latest"
 	},
 	"peerDependencies": {
