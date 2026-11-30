@@ -1,4 +1,4 @@
-import { Base } from "$lib";
+import { Base } from "#lib";
 
 export default class extends Base {
 	compute(offset: number): number {

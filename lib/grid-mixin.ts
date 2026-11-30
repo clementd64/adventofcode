@@ -1,4 +1,4 @@
-import { Vector, vector } from "$lib";
+import { Vector, vector } from "#lib";
 
 export class Grid<T> {
 	constructor(public readonly grid: (T | undefined)[][]) {}

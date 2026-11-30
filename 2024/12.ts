@@ -10,7 +10,7 @@ import {
 	TOP,
 	TOP_LEFT,
 	TOP_RIGHT,
-} from "$lib";
+} from "#lib";
 
 interface Region {
 	area: number;

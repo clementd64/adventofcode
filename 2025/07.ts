@@ -1,4 +1,4 @@
-import { Base, BOTTOM, GridMixin, LEFT, RIGHT, TOP, vector } from "$lib";
+import { Base, BOTTOM, GridMixin, LEFT, RIGHT, TOP, vector } from "#lib";
 
 function die(msg: string): never {
 	throw new Error(msg);

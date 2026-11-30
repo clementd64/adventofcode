@@ -7,7 +7,7 @@ import {
 	TOP,
 	type Vector,
 	vector,
-} from "$lib";
+} from "#lib";
 
 const ROBOT = "@";
 const WALL = "#";

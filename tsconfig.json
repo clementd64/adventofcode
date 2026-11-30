@@ -5,6 +5,7 @@
 		"target": "ESNext",
 		"module": "Preserve",
 		"moduleDetection": "force",
+		"types": ["node"],
 
 		// Bundler mode
 		"moduleResolution": "bundler",
@@ -22,10 +23,6 @@
 		// Some stricter flags (disabled by default)
 		"noUnusedLocals": false,
 		"noUnusedParameters": false,
-		"noPropertyAccessFromIndexSignature": false,
-
-		"paths": {
-			"$lib": ["./lib"]
-		}
+		"noPropertyAccessFromIndexSignature": false
 	}
 }

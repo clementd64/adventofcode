@@ -9,8 +9,8 @@ import {
 	TOP,
 	TOP_LEFT,
 	TOP_RIGHT,
-	Vector,
-} from "$lib";
+	type Vector,
+} from "#lib";
 
 const adjacent = [
 	TOP,

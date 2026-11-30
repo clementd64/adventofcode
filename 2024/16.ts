@@ -1,4 +1,4 @@
-import { Base, GridMixin, Vector, vector } from "$lib";
+import { Base, GridMixin, Vector, vector } from "#lib";
 
 class Node extends Vector {
 	constructor(

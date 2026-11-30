@@ -1,4 +1,4 @@
-import { Base, type Vector3, vector3 } from "$lib";
+import { Base, type Vector3, vector3 } from "#lib";
 
 class Link {
 	readonly distance: number;

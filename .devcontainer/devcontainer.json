@@ -1,12 +1,16 @@
 {
-	"build": {
-		"dockerfile": "Dockerfile"
+	"image": "mcr.microsoft.com/devcontainers/base:bookworm",
+	"postCreateCommand": "npm ci",
+
+	"features": {
+		"ghcr.io/devcontainers/features/node:2": {
+			"nodeGypDependencies": false
+		}
 	},
-	"postCreateCommand": "bun install",
 
 	"customizations": {
 		"vscode": {
-			"extensions": ["biomejs.biome", "oven.bun-vscode"],
+			"extensions": ["biomejs.biome", "vitest.explorer"],
 			"settings": {
 				"editor.codeActionsOnSave": {
 					"source.organizeImports.biome": "explicit"

@@ -1,4 +1,4 @@
-import { Base, type Vector, vector } from "$lib";
+import { Base, type Vector, vector } from "#lib";
 
 interface Robot {
 	position: Vector;

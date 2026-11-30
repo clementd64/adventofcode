@@ -1,6 +1,7 @@
-import { $ } from "bun";
+import { existsSync } from "node:fs";
+import { mkdir, open, writeFile } from "node:fs/promises";
 
-if (Bun.argv.length !== 4) {
+if (process.argv.length !== 4) {
 	console.error("Usage: init.ts <year> <day>");
 	process.exit(1);
 }
@@ -8,15 +9,16 @@ if (Bun.argv.length !== 4) {
 const pad = (v: string) => v.padStart(2, "0");
 const [year, day] = process.argv.slice(2).map(pad) as [string, string];
 
-if (await Bun.file(`${year}/${day}.ts`).exists()) {
+if (existsSync(`${year}/${day}.ts`)) {
 	console.error("Already exists");
 	process.exit(1);
 }
 
-await $`mkdir -p ${year} input/${year}`;
-await $`touch input/${year}/${day}.txt`;
+await mkdir(year, { recursive: true });
+await mkdir(`input/${year}`, { recursive: true });
+await (await open(`input/${year}/${day}.txt`, "a")).close();
 
-const template = `import { Base } from "$lib";
+const template = `import { Base } from "#lib";
 
 export default class extends Base {
 	part1(): number {
@@ -28,9 +30,9 @@ export default class extends Base {
 	}
 }
 `;
-await Bun.write(`${year}/${day}.ts`, template);
+await writeFile(`${year}/${day}.ts`, template);
 
-const testTemplate = `import { expect, test } from "bun:test";
+const testTemplate = `import { expect, test } from "vitest";
 import Runner from "./${day}";
 
 const sample = \`\`;
@@ -44,4 +46,4 @@ test("part 2", () => {
 });
 
 `;
-await Bun.write(`${year}/${day}.test.ts`, testTemplate);
+await writeFile(`${year}/${day}.test.ts`, testTemplate);

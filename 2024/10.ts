@@ -1,4 +1,4 @@
-import { Base, GridMixin } from "$lib";
+import { Base, GridMixin } from "#lib";
 
 export default class extends GridMixin(Base) {
 	part1(): number {

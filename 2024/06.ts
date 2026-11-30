@@ -1,4 +1,4 @@
-import { Base, GridMixin, type Vector, vector } from "$lib";
+import { Base, GridMixin, type Vector, vector } from "#lib";
 
 interface Position {
 	position: Vector;

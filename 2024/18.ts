@@ -8,7 +8,7 @@ import {
 	TOP,
 	Vector,
 	vector,
-} from "$lib";
+} from "#lib";
 
 class Node extends Vector {
 	constructor(

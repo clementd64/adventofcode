@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+
 if (process.argv.length !== 5) {
 	console.error("Usage: main.ts <year> <day> <part>");
 	process.exit(1);
@@ -10,9 +13,11 @@ const { default: Class }: { default: BaseConstructor } = await import(
 	`./${year}/${pad(day)}.ts`
 );
 
-const input = (await Bun.file(`input/${year}/${pad(day)}-${part}.txt`).exists())
-	? await Bun.file(`input/${year}/${pad(day)}-${part}.txt`).text()
-	: await Bun.file(`input/${year}/${pad(day)}.txt`).text();
+const partInputPath = `input/${year}/${pad(day)}-${part}.txt`;
+const input = await readFile(
+	existsSync(partInputPath) ? partInputPath : `input/${year}/${pad(day)}.txt`,
+	"utf8",
+);
 
 const t0 = performance.now();
 console.log(

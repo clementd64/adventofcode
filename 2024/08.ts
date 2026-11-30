@@ -1,4 +1,4 @@
-import { Base, GridMixin, type Vector } from "$lib";
+import { Base, GridMixin, type Vector } from "#lib";
 
 export default class extends GridMixin(Base) {
 	readonly frequencies: Record<string, Vector[]> = {};
