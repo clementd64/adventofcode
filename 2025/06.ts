@@ -10,7 +10,6 @@ export default class extends Base {
 		while (line[current] === " ") current++;
 		const start = current;
 		while (line[current]! >= "0" && line[current]! <= "9") current++;
-		console.log(start, current);
 		return Number(line.slice(start, current));
 	}
 

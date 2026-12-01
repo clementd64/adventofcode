@@ -1,8 +1,11 @@
 export class Vector {
-	constructor(
-		public readonly x: number,
-		public readonly y: number,
-	) {}
+	public readonly x: number;
+	public readonly y: number;
+
+	constructor(x: number, y: number) {
+		this.x = x;
+		this.y = y;
+	}
 
 	add(vector: Vector): Vector {
 		return new Vector(this.x + vector.x, this.y + vector.y);
@@ -47,11 +50,15 @@ export const BOTTOM_LEFT = vector(-1, 1);
 export const BOTTOM_RIGHT = vector(1, 1);
 
 export class Vector3 {
-	constructor(
-		public readonly x: number,
-		public readonly y: number,
-		public readonly z: number,
-	) {}
+	public readonly x: number;
+	public readonly y: number;
+	public readonly z: number;
+
+	constructor(x: number, y: number, z: number) {
+		this.x = x;
+		this.y = y;
+		this.z = z;
+	}
 
 	eq(vector: Vector3): boolean {
 		return this.x === vector.x && this.y === vector.y && this.z === vector.z;

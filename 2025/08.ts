@@ -3,10 +3,12 @@ import { Base, type Vector3, vector3 } from "#lib";
 class Link {
 	readonly distance: number;
 
-	constructor(
-		public readonly from: Vector3,
-		public readonly to: Vector3,
-	) {
+	public readonly from: Vector3;
+	public readonly to: Vector3;
+
+	constructor(from: Vector3, to: Vector3) {
+		this.from = from;
+		this.to = to;
 		this.distance = this.from.distance(this.to);
 	}
 
@@ -20,12 +22,11 @@ class Link {
 }
 
 export default class extends Base {
-	constructor(
-		input: string,
-		part: 1 | 2 | undefined,
-		protected count: number = 1000,
-	) {
+	protected count: number;
+
+	constructor(input: string, part: 1 | 2 | undefined, count: number = 1000) {
 		super(input, part);
+		this.count = count;
 	}
 
 	boxes = this.input

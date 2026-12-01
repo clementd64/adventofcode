@@ -11,14 +11,21 @@ import {
 } from "#lib";
 
 class Node extends Vector {
+	public cost: number;
+	public heuristic: number;
+	public previous?: Node;
+
 	constructor(
 		x: number,
 		y: number,
-		public cost: number,
-		public heuristic: number,
-		public previous?: Node,
+		cost: number,
+		heuristic: number,
+		previous?: Node,
 	) {
 		super(x, y);
+		this.cost = cost;
+		this.heuristic = heuristic;
+		this.previous = previous;
 	}
 
 	betterThan(v: Vector, cost: number): boolean {

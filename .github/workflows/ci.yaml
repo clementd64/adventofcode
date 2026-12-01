@@ -27,4 +27,3 @@ jobs:
         run: npx tsc
       - name: Run tests
         run: npx vitest run
-

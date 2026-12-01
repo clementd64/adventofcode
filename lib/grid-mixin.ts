@@ -1,7 +1,11 @@
 import { Vector, vector } from "#lib";
 
 export class Grid<T> {
-	constructor(public readonly grid: (T | undefined)[][]) {}
+	public readonly grid: (T | undefined)[][];
+
+	constructor(grid: (T | undefined)[][]) {
+		this.grid = grid;
+	}
 
 	static new<T>(x: number, y: number): Grid<T> {
 		return new Grid(Grid.generate(x, y));

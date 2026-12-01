@@ -11,6 +11,8 @@
 		"moduleResolution": "bundler",
 		"allowImportingTsExtensions": true,
 		"verbatimModuleSyntax": true,
+		"rewriteRelativeImportExtensions": true,
+		"erasableSyntaxOnly": true,
 		"noEmit": true,
 
 		// Best practices

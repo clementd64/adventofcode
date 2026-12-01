@@ -1,15 +1,24 @@
 import { Base, GridMixin, Vector, vector } from "#lib";
 
 class Node extends Vector {
+	public direction: Vector;
+	public cost: number;
+	public heuristic: number;
+	public previous?: Node;
+
 	constructor(
 		x: number,
 		y: number,
-		public direction: Vector,
-		public cost: number,
-		public heuristic: number,
-		public previous?: Node,
+		direction: Vector,
+		cost: number,
+		heuristic: number,
+		previous?: Node,
 	) {
 		super(x, y);
+		this.direction = direction;
+		this.cost = cost;
+		this.heuristic = heuristic;
+		this.previous = previous;
 	}
 
 	static from(v: Vector) {
