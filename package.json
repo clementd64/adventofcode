@@ -6,7 +6,7 @@
 		"#lib": "./lib/index.ts"
 	},
 	"scripts": {
-		"lint": "biome ci && tsc && vitest run"
+		"check": "biome ci && tsc && vitest run"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.9",
