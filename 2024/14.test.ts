@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { test } from "vitest";
 import S from "./14";
 
 const sample = `p=0,4 v=3,-3
@@ -15,5 +15,5 @@ p=2,4 v=2,-3
 p=9,5 v=-3,-3`;
 
 test("part1", () => {
-	expect(new S(sample).part1(11, 7)).toBe(12);
+	S.test1(sample, 12, { width: 11, height: 7 });
 });

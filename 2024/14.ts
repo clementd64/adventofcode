@@ -6,6 +6,19 @@ interface Robot {
 }
 
 export default class extends Base {
+	private width: number;
+	private height: number;
+
+	constructor(
+		input: string,
+		part?: 1 | 2,
+		{ width = 101, height = 103 }: { width?: number; height?: number } = {},
+	) {
+		super(input, part);
+		this.width = width;
+		this.height = height;
+	}
+
 	robots: Robot[] = [];
 
 	parse() {
@@ -36,11 +49,11 @@ export default class extends Base {
 		}
 	}
 
-	part1(width = 101, height = 103): number {
+	part1(): number {
 		this.parse();
 
-		const mw = Math.floor(width / 2);
-		const mh = Math.floor(height / 2);
+		const mw = Math.floor(this.width / 2);
+		const mh = Math.floor(this.height / 2);
 		const quadrants: Record<0 | 1 | 2 | 3, number> = {
 			0: 0,
 			1: 0,
@@ -50,9 +63,12 @@ export default class extends Base {
 
 		for (const robot of this.robots) {
 			const position = vector(
-				(((robot.position.x + 100 * robot.velocity.x) % width) + width) % width,
-				(((robot.position.y + 100 * robot.velocity.y) % height) + height) %
-					height,
+				(((robot.position.x + 100 * robot.velocity.x) % this.width) +
+					this.width) %
+					this.width,
+				(((robot.position.y + 100 * robot.velocity.y) % this.height) +
+					this.height) %
+					this.height,
 			);
 
 			const quadrant = this.getQuadrant(position, mw, mh);
@@ -66,20 +82,23 @@ export default class extends Base {
 
 	// Detect if any robot collide with any other
 	// It works but not sure if it's the real way
-	part2(width = 101, height = 103) {
+	part2() {
 		this.parse();
 
 		for (let i = 0; ; i++) {
-			const grid = Array.from({ length: height }, () =>
-				new Array(width).fill(" "),
+			const grid = Array.from({ length: this.height }, () =>
+				new Array(this.width).fill(" "),
 			);
 			const pos = new Set<string>();
 
 			for (const robot of this.robots) {
 				const position = vector(
-					(((robot.position.x + i * robot.velocity.x) % width) + width) % width,
-					(((robot.position.y + i * robot.velocity.y) % height) + height) %
-						height,
+					(((robot.position.x + i * robot.velocity.x) % this.width) +
+						this.width) %
+						this.width,
+					(((robot.position.y + i * robot.velocity.y) % this.height) +
+						this.height) %
+						this.height,
 				);
 
 				pos.add(`${position.x},${position.y}`);

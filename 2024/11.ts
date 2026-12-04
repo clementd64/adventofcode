@@ -1,18 +1,29 @@
 import { Base } from "#lib";
 
 export default class extends Base {
+	private iteration: number;
+
+	constructor(
+		input: string,
+		part?: 1 | 2,
+		{ iteration = part === 1 ? 25 : 75 }: { iteration?: number } = {},
+	) {
+		super(input, part);
+		this.iteration = iteration;
+	}
+
 	stones = new Map<number, number>();
 
 	add(key: number, count: number) {
 		this.stones.set(key, (this.stones.get(key) ?? 0) + count);
 	}
 
-	compute(iteration: number): number {
+	solve(): number {
 		for (const stone of this.input.split(/\s+/g)) {
 			this.add(Number(stone), 1);
 		}
 
-		for (let i = 0; i < iteration; i++) {
+		for (let i = 0; i < this.iteration; i++) {
 			const prev = this.stones;
 			this.stones = new Map<number, number>();
 
@@ -37,6 +48,6 @@ export default class extends Base {
 		return [...this.stones.values()].reduce((a, v) => a + v);
 	}
 
-	part1 = this.compute.bind(this, 25);
-	part2 = this.compute.bind(this, 75);
+	part1 = this.solve;
+	part2 = this.solve;
 }

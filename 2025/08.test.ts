@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { test } from "vitest";
 import S from "./08";
 
 const sample = `162,817,812
@@ -23,7 +23,7 @@ const sample = `162,817,812
 425,690,689`;
 
 test("part 1", () => {
-	expect(new S(sample, 1, 10).part1()).toBe(40);
+	S.test1(sample, 40, { count: 10 });
 });
 
 test("part 2", () => {

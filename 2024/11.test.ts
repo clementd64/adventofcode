@@ -1,7 +1,7 @@
-import { expect, test } from "vitest";
+import { test } from "vitest";
 import S from "./11";
 
 test("run", () => {
-	expect(new S("125 17").compute(6)).toBe(22);
-	expect(new S("125 17").compute(25)).toBe(55312);
+	S.test1("125 17", 22, { iteration: 6 });
+	S.test1("125 17", 55312);
 });

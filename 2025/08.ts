@@ -22,9 +22,13 @@ class Link {
 }
 
 export default class extends Base {
-	protected count: number;
+	private count: number;
 
-	constructor(input: string, part: 1 | 2 | undefined, count: number = 1000) {
+	constructor(
+		input: string,
+		part?: 1 | 2,
+		{ count = 1000 }: { count?: number } = {},
+	) {
 		super(input, part);
 		this.count = count;
 	}
