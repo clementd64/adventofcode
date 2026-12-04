@@ -1,29 +1,27 @@
 import { Base } from "#lib";
 
 export default class extends Base {
-	part1(): number {
-		return this.input.split("\n").reduce((a, input) => {
-			for (let count = 1; ; count++) {
-				const shards: string[] = [];
-				let valid = true;
-				for (let i = 0; i < input.length; i++) {
-					if (input[i] === "?") continue;
-					if (!shards[i % count]) {
-						shards[i % count] = input[i]!;
-					}
-					if (shards[i % count] !== input[i]) {
-						valid = false;
-						break;
-					}
-				}
-				if (valid) {
-					return a + count;
+	solve(barcode: string) {
+		count: for (let count = 1; ; count++) {
+			const shards: string[] = [];
+			for (let i = 0; i < barcode.length; i++) {
+				if (barcode[i] === "?") continue;
+				shards[i % count] ??= barcode[i]!;
+				if (shards[i % count] !== barcode[i]) {
+					continue count;
 				}
 			}
-		}, 0);
+			return count;
+		}
+	}
+
+	part1(): number {
+		return this.input
+			.split("\n")
+			.reduce((a, barcode) => a + this.solve(barcode), 0);
 	}
 
 	part2(): number {
-		return 0;
+		return this.solve(this.input.replaceAll("\n", ""));
 	}
 }
