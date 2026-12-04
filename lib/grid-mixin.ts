@@ -71,10 +71,17 @@ export class Grid<T> {
 	reduce<U>(
 		callback: (previous: U, value: T, vector: Vector) => U,
 		initial: U,
+		{
+			start = vector(0, 0),
+			end = vector(this.width - 1, this.height - 1),
+		}: {
+			start?: Vector;
+			end?: Vector;
+		} = {},
 	): U {
 		let current = initial;
-		for (let y = 0; y < this.height; y++) {
-			for (let x = 0; x < this.width; x++) {
+		for (let y = start.y; y <= end.y; y++) {
+			for (let x = start.x; x <= end.x; x++) {
 				current = callback(current, this.grid[y]![x]!, vector(x, y));
 			}
 		}
