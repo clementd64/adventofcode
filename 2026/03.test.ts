@@ -75,27 +75,27 @@ test("part 1", () => {
 	).toBe(30);
 });
 
-test.todo("part 2", () => {
+test("part 2", () => {
 	expect(
 		new Runner(`#...#
 .....
 .....
 .....
-#...#`).part1(),
+#...#`).part2(),
 	).toBe(1);
 	expect(
 		new Runner(`.#...
 ....#
 .....
 #....
-...#.`).part1(),
+...#.`).part2(),
 	).toBe(1);
 	expect(
 		new Runner(`..#..
 .....
 #...#
 .....
-..#..`).part1(),
+..#..`).part2(),
 	).toBe(1);
 	expect(
 		new Runner(`....#..
@@ -104,7 +104,7 @@ test.todo("part 2", () => {
 .......
 ......#
 .......
-..#....`).part1(),
+..#....`).part2(),
 	).toBe(1);
 	expect(
 		new Runner(`#..#..#
@@ -113,7 +113,7 @@ test.todo("part 2", () => {
 #..#..#
 .......
 .......
-#..#..#`).part1(),
+#..#..#`).part2(),
 	).toBe(6);
 	expect(
 		new Runner(`..#....
@@ -122,14 +122,14 @@ test.todo("part 2", () => {
 ...#...
 #....#.
 ..#....
-....#..`).part1(),
+....#..`).part2(),
 	).toBe(6);
 	expect(
 		new Runner(`#.###
 .##.#
 ##.##
 .#.#.
-.##.#`).part1(),
+.##.#`).part2(),
 	).toBe(5);
 	expect(
 		new Runner(`#######
@@ -138,6 +138,6 @@ test.todo("part 2", () => {
 #######
 #######
 #######
-#######`).part1(),
+#######`).part2(),
 	).toBe(196);
 });
