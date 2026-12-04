@@ -1,4 +1,4 @@
-import { expect } from "vitest";
+import { expect, vi } from "vitest";
 
 export default abstract class Base implements BaseInterface {
 	public input: string;
@@ -12,7 +12,7 @@ export default abstract class Base implements BaseInterface {
 	abstract part1(): unknown;
 	abstract part2(): unknown;
 
-	static test1<Options>(
+	static test1 = vi.defineHelper(function <Options>(
 		this: new (
 			input: string,
 			part: 1 | 2,
@@ -23,9 +23,9 @@ export default abstract class Base implements BaseInterface {
 		options?: Options,
 	): void {
 		expect(new this(input, 1, options).part1()).toBe(expected);
-	}
+	});
 
-	static test2<Options>(
+	static test2 = vi.defineHelper(function <Options>(
 		this: new (
 			input: string,
 			part: 1 | 2,
@@ -36,5 +36,5 @@ export default abstract class Base implements BaseInterface {
 		options?: Options,
 	): void {
 		expect(new this(input, 2, options).part2()).toBe(expected);
-	}
+	});
 }
