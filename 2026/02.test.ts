@@ -1,16 +1,16 @@
-import { expect, test } from "vitest";
-import Runner from "./02";
+import { test } from "vitest";
+import S from "./02";
 
 test("part 1", () => {
-	expect(new Runner("obbvb").part1()).toBe(16);
-	expect(new Runner("roygbv").part1()).toBe(11);
-	expect(new Runner("vbgyor").part1()).toBe(30);
-	expect(new Runner("vvvvvv").part1()).toBe(35);
+	S.test1("obbvb", 16);
+	S.test1("roygbv", 11);
+	S.test1("vbgyor", 30);
+	S.test1("vvvvvv", 35);
 });
 
 test("part 2", () => {
-	expect(new Runner("rybryb").part2()).toBe(32);
-	expect(new Runner("vrvbvg").part2()).toBe(33);
-	expect(new Runner("groovyyoyo").part2()).toBe(55);
-	expect(new Runner("roygbvroygbvroygbv").part2()).toBe(103);
+	S.test2("rybryb", 32);
+	S.test2("vrvbvg", 33);
+	S.test2("groovyyoyo", 55);
+	S.test2("roygbvroygbvroygbv", 103);
 });

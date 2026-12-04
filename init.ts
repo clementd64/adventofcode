@@ -32,17 +32,15 @@ export default class extends Base {
 `;
 await writeFile(`${year}/${day}.ts`, template);
 
-const testTemplate = `import { expect, test } from "vitest";
-import Runner from "./${day}";
-
-const sample = \`\`;
+const testTemplate = `import { test } from "vitest";
+import S from "./${day}";
 
 test("part 1", () => {
-	expect(new Runner(sample).part1()).toBe(0);
+	S.test1(\`\`, 0);
 });
 
 test("part 2", () => {
-	expect(new Runner(sample).part2()).toBe(0);
+	S.test2(\`\`, 0);
 });
 
 `;

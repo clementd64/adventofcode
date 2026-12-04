@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import Runner from "./14";
+import S from "./14";
 
 const sample = `p=0,4 v=3,-3
 p=6,3 v=-1,-3
@@ -15,5 +15,5 @@ p=2,4 v=2,-3
 p=9,5 v=-3,-3`;
 
 test("part1", () => {
-	expect(new Runner(sample).part1(11, 7)).toBe(12);
+	expect(new S(sample).part1(11, 7)).toBe(12);
 });

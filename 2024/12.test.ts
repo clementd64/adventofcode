@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import Runner from "./12";
+import { test } from "vitest";
+import S from "./12";
 
 const sample1 = `AAAA
 BBCD
@@ -24,9 +24,9 @@ MIIISIJEEE
 MMMISSJEEE`;
 
 test("part1", () => {
-	expect(new Runner(sample1).part1()).toBe(140);
-	expect(new Runner(sample2).part1()).toBe(772);
-	expect(new Runner(sample3).part1()).toBe(1930);
+	S.test1(sample1, 140);
+	S.test1(sample2, 772);
+	S.test1(sample3, 1930);
 });
 
 const sample4 = `EEEEE
@@ -43,9 +43,9 @@ ABBAAA
 AAAAAA`;
 
 test("part2", () => {
-	expect(new Runner(sample1).part2()).toBe(80);
-	expect(new Runner(sample2).part2()).toBe(436);
-	expect(new Runner(sample4).part2()).toBe(236);
-	expect(new Runner(sample5).part2()).toBe(368);
-	expect(new Runner(sample3).part2()).toBe(1206);
+	S.test2(sample1, 80);
+	S.test2(sample2, 436);
+	S.test2(sample4, 236);
+	S.test2(sample5, 368);
+	S.test2(sample3, 1206);
 });

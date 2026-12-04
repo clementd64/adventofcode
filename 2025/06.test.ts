@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import Runner from "./06";
+import { test } from "vitest";
+import S from "./06";
 
 const sample = `123 328  51 64 
  45 64  387 23 
@@ -7,9 +7,9 @@ const sample = `123 328  51 64
 *   +   *   +  `;
 
 test("part 1", () => {
-	expect(new Runner(sample).part1()).toBe(4277556);
+	S.test1(sample, 4277556);
 });
 
 test("part 2", () => {
-	expect(new Runner(sample).part2()).toBe(3263827);
+	S.test2(sample, 3263827);
 });

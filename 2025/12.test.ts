@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import Runner from "./12";
+import { test } from "vitest";
+import S from "./12";
 
 const sample = `0:
 ###
@@ -36,5 +36,5 @@ const sample = `0:
 12x5: 1 0 1 0 3 2`;
 
 test.skip("part 1", () => {
-	expect(new Runner(sample).part1()).toBe(2);
+	S.test1(sample, 2);
 });
