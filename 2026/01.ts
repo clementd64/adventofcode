@@ -2,7 +2,6 @@ import { Base } from "#lib";
 
 export default class extends Base {
 	readonly containers = this.input
-		.trim()
 		.split("\n")
 		.map(Number)
 		.reduce((a, v) => {
