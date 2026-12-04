@@ -74,15 +74,19 @@ export class Grid<T> {
 		{
 			start = vector(0, 0),
 			end = vector(this.width - 1, this.height - 1),
+			filter,
 		}: {
 			start?: Vector;
 			end?: Vector;
+			filter?: (value: T, vector: Vector) => boolean;
 		} = {},
 	): U {
 		let current = initial;
 		for (let y = start.y; y <= end.y; y++) {
 			for (let x = start.x; x <= end.x; x++) {
-				current = callback(current, this.grid[y]![x]!, vector(x, y));
+				if (!filter || filter(this.grid[y]![x]!, vector(x, y))) {
+					current = callback(current, this.grid[y]![x]!, vector(x, y));
+				}
 			}
 		}
 		return current;
